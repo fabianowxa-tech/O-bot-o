@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar projeto
-        uses: actions/checkout@v4
+      - name: Baixar projeto  (name Configurar Java
+        uses: actions/uss: actions/setub-java@v4
 
       - name: Compilar aplicativo
         id: buildozer
