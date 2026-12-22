@@ -21,7 +21,7 @@ android.archs = arm64-v8a
 android.api = 36
 android.ndk = 28c
 android.skip_update = True
-android.accept_sdk_license = True
+android.accept_sdk_license = False
 
 [buildozer]
 
