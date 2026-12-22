@@ -1,4 +1,3 @@
-
 [app]
 
 title = Botão
@@ -14,6 +13,9 @@ orientation = portrait
 fullscreen = 1
 
 android.archs = arm64-v8a
+android.api = 35
+android.skip_update = True
+android.accept_sdk_license = True
 
 [buildozer]
 
