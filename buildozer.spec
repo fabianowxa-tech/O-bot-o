@@ -1,19 +1,25 @@
+
 [app]
 
 title = Botão
 package.name = botao
 package.domain = org.meuapp
+
 source.dir = .
 source.include_exts = py,mp3
+
 version = 1.0
 
 requirements = python3,kivy
+
+p4a.branch = develop
 
 orientation = portrait
 fullscreen = 1
 
 android.archs = arm64-v8a
-android.api = 35
+android.api = 36
+android.ndk = 29
 android.skip_update = True
 android.accept_sdk_license = True
 
