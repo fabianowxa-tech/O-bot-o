@@ -45,15 +45,44 @@ jobs:
           python -m pip install --upgrade pip setuptools
           python -m pip install buildozer cython==0.29.34
 
-      - name: Aceitar licenças Android
+      - name: Preparar Android SDK
         run: |
-          mkdir -p "$HOME/.android"
-          touch "$HOME/.android/repositories.cfg"
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+
+          mkdir -p "$SDK/cmdline-tools" "$SDK/tools/bin"
+          mkdir -p /tmp/android-tools
+
+          curl -fsSL \
+            https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip \
+            -o /tmp/android-tools.zip
+
+          unzip -q /tmp/android-tools.zip -d /tmp/android-tools
+
+          mkdir -p "$SDK/cmdline-tools/latest"
+          cp -r /tmp/android-tools/cmdline-tools/. \
+            "$SDK/cmdline-tools/latest/"
+
+          cat > "$SDK/tools/bin/sdkmanager" <<'EOF'
+          #!/bin/bash
+          exec "$HOME/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager" "$@"
+          EOF
+
+          chmod +x "$SDK/tools/bin/sdkmanager"
+
+          set +o pipefail
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+            --sdk_root="$SDK" --licenses
+          set -o pipefail
+
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+            --sdk_root="$SDK" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Compilar APK
         run: |
-          set -o pipefail
-          yes | buildozer -v android debug
+          buildozer -v android debug
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
