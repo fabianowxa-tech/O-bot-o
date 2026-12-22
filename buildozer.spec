@@ -20,8 +20,8 @@ fullscreen = 1
 android.archs = arm64-v8a
 android.api = 36
 android.ndk = 28c
-android.skip_update = True
-android.accept_sdk_license = False
+android.skip_update = False
+android.accept_sdk_license = True
 
 [buildozer]
 
